@@ -1,0 +1,58 @@
+{
+  "name": "saidali-pharmacy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Saidali - offline-first pharmacy management system (Electron + React + SQLite)",
+  "main": "electron/main.js",
+  "author": "Instinct",
+  "license": "MIT",
+  "scripts": {
+    "build": "vite build",
+    "start": "npm run build && electron .",
+    "dev": "vite build --watch",
+    "shots": "npm run build && xvfb-run -a -s '-screen 0 1600x1000x24' electron . --shots",
+    "pack": "npm run build && electron-builder --dir --publish never",
+    "dist": "npm run build && electron-builder --win --publish never",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0"
+  },
+  "devDependencies": {
+    "@fontsource/el-messiri": "^5.3.1",
+    "@fontsource/noto-naskh-arabic": "^5.3.1",
+    "@vitejs/plugin-react": "^5.0.4",
+    "electron": "38.8.6",
+    "electron-builder": "^26.18.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "vite": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.instinct.saidali",
+    "productName": "Saidali Pharmacy",
+    "copyright": "Copyright © 2026",
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["electron/**/*", "dist/**/*", "package.json"],
+    "asar": true,
+    "asarUnpack": ["node_modules/better-sqlite3/**"],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Saidali-Pharmacy-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "صيدلي",
+      "artifactName": "Saidali-Pharmacy-Setup-${version}.${ext}"
+    },
+    "portable": { "artifactName": "Saidali-Pharmacy-Portable-${version}.${ext}" }
+  }
+}
